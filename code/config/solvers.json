@@ -1,0 +1,188 @@
+{
+	"data": {
+		"seed": 97006855
+	},
+
+	"solvers": [
+		{
+			"name": "gl_cvx_mosek",
+			"module": "gl_cvx_mosek",
+			"function": "gl_cvx_mosek",
+			"requires_cvx": true,
+			"enabled": true,
+			"opts": {}
+		},
+		{
+			"name": "gl_cvx_gurobi",
+			"module": "gl_cvx_gurobi",
+			"function": "gl_cvx_gurobi",
+			"requires_cvx": true,
+			"enabled": true,
+			"opts": {}
+		},
+		{
+			"name": "gl_mosek",
+			"module": "gl_mosek",
+			"function": "gl_mosek",
+			"requires_cvx": false,
+			"enabled": true,
+			"opts": {}
+		},
+		{
+			"name": "gl_gurobi",
+			"module": "gl_gurobi",
+			"function": "gl_gurobi",
+			"requires_cvx": false,
+			"enabled": true,
+			"opts": {}
+		},
+		{
+			"name": "gl_SGD_primal",
+			"module": "gl_SGD_primal",
+			"function": "gl_SGD_primal",
+			"requires_cvx": false,
+			"enabled": true,
+			"opts":{
+				"max_iter_out": 30,    
+				"mu_0": 100,           
+				"beta": 0.1,       
+				"max_iter_in": 200,     
+				"step_type": "fixed", 
+				"alpha0": null,        
+				"verbose": true,
+				"max_step": 1.0,
+				"min_step": 1e-6,
+				"method" : "gl_SGD_primal"
+			
+			}
+		},
+		{
+			"name": "gl_GD_primal",
+			"module": "gl_GD_primal",
+			"function": "gl_GD_primal",
+			"requires_cvx": false,
+			"enabled": true,
+			"opts": {
+				"max_iter_out": 10,
+				"mu_0": 100,
+				"beta": 0.1,
+				"max_iter_in": 100,
+				"step_type": "bb",
+				"alpha0": 1e-3,
+				"sigma_mu": 1e-3,
+				"linesearch": true,
+				"Back_M": 5,
+				"verbose": true,
+				"max_step": 1.0,
+				"min_step": 1e-6,
+				"method": "gl_GD_primal",
+				"tol": 1e-8,
+				"tol_in": 1e-8,
+				"ls_sigma": 1e-3,
+				"ls_decay": 0.5
+			}
+		},
+		{
+			"name": "gl_ProxGD_primal",
+			"module": "gl_ProxGD_primal",
+			"function": "gl_ProxGD_primal",
+			"requires_cvx": false,
+			"enabled": true,
+			"opts": {
+				"max_iter_out": 10,
+				"mu_0": 10,
+				"beta": 0.05,
+				"max_iter_in": 50,
+				"step_type": "bb",
+				"alpha0": null,
+				"linesearch": true,
+				"Back_M": 5,
+				"ls_sigma": 1e-4,
+				"ls_decay": 0.5,
+				"method": "gl_ProxGD_primal",
+				"verbose": true,
+				"max_step": 1.0,
+				"min_step": 1e-5,
+				"tol": 1e-7,
+				"tol_in": 1e-6
+			}
+		},
+		{
+			"name": "gl_FProxGD_primal",
+			"module": "gl_FProxGD_primal",
+			"function": "gl_FProxGD_primal",
+			"requires_cvx": false,
+			"enabled": true,
+			"opts": {
+				"max_iter_out": 10,
+				"mu_0": 100,
+				"beta": 0.1,
+				"max_iter_in": 50,
+				"step_type": "fixed",
+				"alpha0": 1e-3,
+				"linesearch": true,
+				"method": "gl_FProxGD_primal",
+				"Back_M": 5,
+				"ls_decay": 0.5,
+				"verbose": true,
+				"tol": 1e-8,
+				"tol_in": 1e-8
+			}
+		},
+		{
+			"name": "gl_ADMM_dual",
+			"module": "gl_ADMM_dual",
+			"function": "gl_ADMM_dual",
+			"requires_cvx": false,
+			"enabled": true,
+			"opts":{
+				"max_iter_out": 200,    
+				"rho": 20,            
+				"verbose": true,        
+				"method" : "gl_ADMM_dual",
+				"tol_primal": 1e-6,          
+				"tol_dual": 1e-5,
+				"mu_factor": 10.0,
+				"tau_inc": 4.0,
+				"tau_dec": 4.0,
+				"check_period": 10
+			}
+		},
+		{
+			"name": "gl_ADMM_primal",
+			"module": "gl_ADMM_primal",
+			"function": "gl_ADMM_primal",
+			"requires_cvx": false,
+			"enabled": true,
+			"opts": {
+				"max_iter_out": 10,
+				"mu_0": 100,
+				"beta": 0.2,
+				"max_iter_in": 100,
+				"rho": 1.0,
+				"tau_eta": 1.01,
+				"verbose": true,
+				"tol": 1e-7,
+				"tol_in": 1e-5,
+				"method": "gl_ADMM_primal"
+			}
+		},
+		{
+			"name": "gl_ALM_dual",
+			"module": "gl_ALM_dual",
+			"function": "gl_ALM_dual",
+			"requires_cvx": false,
+			"enabled": true,
+			"opts": {
+				"max_iter_out": 100,
+				"max_iter_in": 50,
+				"rho": 100.0,
+				"verbose": true,
+				"method": "gl_ALM_dual",
+				"tol_primal": 1e-7,
+				"tol_dual": 1e-5
+			}
+		}
+	]
+
+}
